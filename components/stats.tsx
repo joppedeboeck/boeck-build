@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useState, useMemo, useRef } from 'react'
 
 /* ─── Helpers ────────────────────────────────────── */
 const fmtEuro = (n: number) =>
@@ -104,12 +103,15 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 /* ─── Hoofdcomponent ─────────────────────────────── */
 export default function Stats() {
-  const [offertes,  setOffertes]  = useState('100')
+  const [offertes,  setOffertes]  = useState('60')
   const [ratioKey,  setRatioKey]  = useState('1 op 3')
   const [customPct, setCustomPct] = useState('30')
-  const [uren,      setUren]      = useState('2')
+  const [uren,      setUren]      = useState('3')
   const [minuten,   setMinuten]   = useState('0')
-  const [tarief,    setTarief]    = useState('100')
+  const [tarief,    setTarief]    = useState('60')
+  const [pulse,      setPulse]      = useState(false)
+  const [showResult, setShowResult] = useState(false)
+  const calcRef = useRef<HTMLDivElement>(null)
 
   const ratio = RATIO_OPTS.find((o) => o.label === ratioKey) ?? RATIO_OPTS[1]
 
@@ -139,7 +141,7 @@ export default function Stats() {
   }, [offertes, ratio, customPct, uren, minuten, tarief])
 
   return (
-    <section id="resultaten" className="py-32 lg:py-44 relative overflow-hidden">
+    <section id="resultaten" className="py-16 lg:py-24 relative overflow-hidden">
 
       {/* Toprand */}
       <div
@@ -176,10 +178,10 @@ export default function Stats() {
 
             <h2
               className="font-bold text-white tracking-tight mb-6"
-              style={{ fontSize: 'clamp(1.9rem, 3vw, 2.85rem)', lineHeight: '1.1' }}
+              style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.25rem)', lineHeight: '1.1', fontFeatureSettings: '"liga" 0' }}
             >
-              <span className="block whitespace-nowrap">Hoeveel uren verdwijnen er</span>
-              <span className="block whitespace-nowrap mt-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
+              <span className="block sm:whitespace-nowrap">Hoeveel uren verdwijnen er</span>
+              <span className="block sm:whitespace-nowrap mt-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
                 in offertes die niets opleveren?
               </span>
             </h2>
@@ -187,88 +189,60 @@ export default function Stats() {
             {/* Uitleg alinea's */}
             <div className="mb-10">
 
-              {/* Eerste zin — wit, bold */}
-              <p className="text-[15px] font-bold leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.88)' }}>
-                Het probleem is niet dat je te weinig aanvragen krijgt.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                10u, 20u, 30u per maand?
               </p>
-
-              {/* Tweede zin */}
-              <p className="text-[14.5px] leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                Je ontdekt te laat of iemand écht wou kopen.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Er vraagt iemand een offerte aan.
               </p>
-
-              {/* Drie "Na..." regels — dicht op elkaar */}
-              <div className="mb-5" style={{ lineHeight: '1.65' }}>
-                <p className="text-[14px]" style={{ color: 'rgba(255,255,255,0.38)' }}>Na een plaatsbezoek dat je zelf regelde.</p>
-                <p className="text-[14px]" style={{ color: 'rgba(255,255,255,0.38)' }}>Na uren offertewerk dat je 's avonds deed.</p>
-                <p className="text-[14px]" style={{ color: 'rgba(255,255,255,0.38)' }}>Na een opvolging die nergens toe leidde.</p>
-              </div>
-
-              {/* "En pas dan weet je de koopintentie." */}
-              <p className="text-[14.5px] leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                En pas dan weet je de koopintentie.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Je rijdt erheen.<br />
+                Meet op.<br />
+                Steekt werk in de offerte.<br />
+                Stuurt hem op.
               </p>
-
-              {/* Marketingbureau-blok — dicht op elkaar */}
-              <div className="mb-5" style={{ lineHeight: '1.65' }}>
-                <p className="text-[14px]" style={{ color: 'rgba(255,255,255,0.38)' }}>Elk marketingbureau belooft hetzelfde: meer leads, meer omzet.</p>
-                <p className="text-[14px]" style={{ color: 'rgba(255,255,255,0.38)' }}>Maar niemand focust op hoeveel tijd je eigenlijk weggooit.</p>
-              </div>
-
-              {/* Losse slotzin */}
-              <p className="text-[14px] leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.38)' }}>
-                Het enige wat groeit, zijn je verloren uren en het geld dat je er nooit voor kreeg.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Één week gaat voorbij.<br />
+                Een maand gaat voorbij en nog altijd niks.
               </p>
-
-              {/* Afsluitende twee zinnen — groter, wit, bold */}
-              <p
-                className="font-bold leading-snug mb-3 whitespace-nowrap"
-                style={{ fontSize: 'clamp(1rem, 1.25vw, 1.1rem)', color: 'rgba(255,255,255,0.88)' }}
-              >
-                Het draait niet om méér aanvragen.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Je volgt op met een telefoontje.<br />
+                En dan: &quot;ik heb het goedkoper gevonden.&quot;
               </p>
-              <p
-                className="font-bold leading-snug whitespace-nowrap"
-                style={{ fontSize: 'clamp(1rem, 1.25vw, 1.1rem)', color: 'rgba(255,255,255,0.55)' }}
-              >
-                Het draait om sneller weten welke aanvragen de moeite waard zijn.
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Weer tijd verspild aan een offerte die niks opleverde.
+              </p>
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                En dan begin je te rekenen.<br />
+                Hoeveel van je aanvragen koopt effectief? 1 op 3? 1 op 4?
+              </p>
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', marginBottom: '1rem' }}>
+                Het enige wat groeit zijn je verloren uren.<br />
+                En de frustratie die daarmee komt.
+              </p>
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.46)' }}>
+                Het probleem is niet dat je te weinig aanvragen krijgt.<br />
+                <strong style={{ color: 'rgba(255,255,255,0.88)', fontWeight: 700 }}>
+                  Het probleem is dat je te laat weet welke de moeite waard zijn.
+                </strong>
               </p>
 
             </div>
 
-            {/* CTA */}
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 mt-6 px-7 py-[15px] rounded-[14px] text-[14px] font-semibold text-white"
-              style={{
-                background: 'linear-gradient(135deg, #FF4700 0%, #d93e00 100%)',
-                boxShadow:  '0 4px 20px rgba(255,71,0,0.28)',
-                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(-2px)'
-                el.style.boxShadow = '0 8px 28px rgba(255,71,0,0.45)'
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(0)'
-                el.style.boxShadow = '0 4px 20px rgba(255,71,0,0.28)'
-              }}
-            >
-              Bekijk hoe het anders kan
-              <ArrowRight className="w-4 h-4" />
-            </a>
 
           </div>
 
           {/* ══ RECHTS — grote calculator ══════════ */}
           <div
+            ref={calcRef}
             className="rounded-2xl overflow-hidden"
             style={{
-              background: 'linear-gradient(180deg, #131315 0%, #0e0e10 100%)',
-              border:     '1px solid rgba(255,255,255,0.07)',
-              boxShadow:  '0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset',
+              background:  'linear-gradient(180deg, #131315 0%, #0e0e10 100%)',
+              border:      pulse ? '1px solid rgba(255,71,0,0.6)' : '1px solid rgba(255,71,0,0.22)',
+              boxShadow:   pulse
+                ? '0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 40px rgba(255,71,0,0.35)'
+                : '0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 32px rgba(255,71,0,0.08)',
+              transition:  'border 0.3s ease, box-shadow 0.3s ease',
             }}
           >
             {/* Titelbalk */}
@@ -277,10 +251,10 @@ export default function Stats() {
               style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
             >
               <p className="text-[15px] font-bold" style={{ color: 'rgba(255,255,255,0.88)' }}>
-                Bereken je jaarlijks tijdverlies
+                Bereken jouw jaarlijks tijdverlies.
               </p>
               <p className="text-[12px] mt-1" style={{ color: 'rgba(255,255,255,0.38)' }}>
-                Vul je situatie in — het resultaat verschijnt direct.
+                Vul hieronder jouw situatie in.
               </p>
             </div>
 
@@ -315,7 +289,7 @@ export default function Stats() {
                 )}
               </Field>
 
-              <Field label="Hoeveel tijd kost één offerte gemiddeld? (incl. plaatsbezoek & opvolging)">
+              <Field label="Tijd per offerte (incl. plaatsbezoek & opvolging)">
                 <div className="grid grid-cols-2 gap-2">
                   <CalcInput suffix="uur" value={uren}    placeholder="2"  min={0} max={40} onChange={setUren} />
                   <CalcInput suffix="min" value={minuten} placeholder="0"  min={0} max={59} onChange={setMinuten} />
@@ -331,9 +305,34 @@ export default function Stats() {
             {/* Scheidingslijn */}
             <div className="mx-7" style={{ height: '1px', background: 'rgba(255,255,255,0.05)' }} />
 
-            {/* Resultaten */}
+            {/* Knop + Resultaten */}
             <div className="px-7 py-6">
-              {result.hasData ? (
+              {!showResult ? (
+                <button
+                  type="button"
+                  onClick={() => setShowResult(true)}
+                  className="w-full py-4 rounded-xl text-[14px] font-semibold text-white"
+                  style={{
+                    background: 'linear-gradient(135deg, #FF4700 0%, #d93e00 100%)',
+                    boxShadow:  '0 4px 20px rgba(255,71,0,0.3)',
+                    border:     'none',
+                    cursor:     'pointer',
+                    transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.transform = 'translateY(-2px)'
+                    el.style.boxShadow = '0 8px 28px rgba(255,71,0,0.45)'
+                  }}
+                  onMouseLeave={(e) => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.transform = 'translateY(0)'
+                    el.style.boxShadow = '0 4px 20px rgba(255,71,0,0.3)'
+                  }}
+                >
+                  Bereken mijn tijdverlies
+                </button>
+              ) : result.hasData ? (
                 <>
                   {/* Hoofdresultaat */}
                   <div
@@ -383,7 +382,7 @@ export default function Stats() {
                         <p className="text-[18px] font-bold tabular-nums" style={{ color: 'rgba(255,255,255,0.82)' }}>
                           {value}
                         </p>
-                        <p className="text-[10.5px] mt-0.5 leading-snug" style={{ color: 'rgba(255,255,255,0.28)' }}>
+                        <p className="text-[10.5px] mt-0.5 leading-snug" style={{ color: 'rgba(255,255,255,0.60)' }}>
                           {label}
                         </p>
                       </div>

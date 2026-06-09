@@ -69,7 +69,7 @@ function Field({ label, helper, children }: { label: string; helper?: string; ch
       </p>
       {children}
       {helper && (
-        <p className="text-[9.5px] leading-snug" style={{ color: 'rgba(255,255,255,0.2)' }}>
+        <p className="text-[9.5px] leading-snug" style={{ color: 'rgba(255,255,255,0.55)' }}>
           {helper}
         </p>
       )}
@@ -118,12 +118,12 @@ function PrefixInput({
 
 /* ─── Hoofdcomponent ─────────────────────────────── */
 export default function CalculatorPreview() {
-  const [aanvragen,  setAanvragen]  = useState('15')
+  const [aanvragen,  setAanvragen]  = useState('60')
   const [ratioKey,   setRatioKey]   = useState('1 op 3')
   const [customPct,  setCustomPct]  = useState('30')
-  const [uren,       setUren]       = useState('2')
-  const [minuten,    setMinuten]    = useState('30')
-  const [uurtarief,  setUurtarief]  = useState('150')
+  const [uren,       setUren]       = useState('3')
+  const [minuten,    setMinuten]    = useState('0')
+  const [uurtarief,  setUurtarief]  = useState('60')
 
   const activeRatio = RATIO_OPTS.find((o) => o.label === ratioKey) ?? RATIO_OPTS[1]
 
@@ -137,15 +137,16 @@ export default function CalculatorPreview() {
     const waste =
       activeRatio.waste !== null
         ? activeRatio.waste
-        : Math.min(0.99, Math.max(0, (parseFloat(customPct) || 0) / 100))
+        : Math.min(0.99, Math.max(0, 1 - (parseFloat(customPct) || 0) / 100))
 
-    const nutteloos     = a * waste
-    const uursMaand     = nutteloos * totaalTijd
-    const kostMaand     = uursMaand * t
-    const kostJaar      = kostMaand * 12
-    const werkdagenJaar = Math.round((uursMaand * 12) / 8)
+    const nutteloos     = a * waste          // verloren offertes per jaar
+    const urenJaar      = nutteloos * totaalTijd
+    const kostJaar      = urenJaar * t
+    const werkdagenJaar = Math.floor(urenJaar / 8)
+    const werkwekenRaw  = werkdagenJaar / 5
+    const werkweken     = Math.round(werkwekenRaw * 2) / 2   // afgerond op 0,5
 
-    return { nutteloos: Math.round(nutteloos * 10) / 10, uursMaand: Math.round(uursMaand), kostMaand, kostJaar, werkdagenJaar, hasData: a > 0 && totaalTijd > 0 && t > 0 }
+    return { nutteloos: Math.round(nutteloos * 10) / 10, urenJaar: Math.round(urenJaar), kostJaar, werkdagenJaar, werkweken, hasData: a > 0 && totaalTijd > 0 && t > 0 }
   }, [aanvragen, activeRatio, customPct, uren, minuten, uurtarief])
 
   const setRatio = useCallback((l: string) => setRatioKey(l), [])
@@ -189,16 +190,16 @@ export default function CalculatorPreview() {
               <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
               <div className="w-2.5 h-2.5 rounded-full bg-[#28CA41]" />
             </div>
-            <p className="text-[11px] text-white/22 font-medium mx-auto tracking-wide">
-              Bereken uw tijdverlies
+            <p className="text-[12px] font-semibold mx-auto tracking-wide" style={{ color: 'rgba(255,255,255,0.38)' }}>
+              Hoeveel tijd gaat verloren aan prijsvergelijkers?
             </p>
           </div>
 
           {/* Formulier */}
           <div className="px-5 pt-4 pb-3 space-y-3.5">
 
-            <Field label="Offerteaanvragen per maand" helper="Gemiddeld aantal aanvragen per maand.">
-              <PrefixInput value={aanvragen} placeholder="15" min={1} max={200} onChange={setAanvragen} />
+            <Field label="Offerteaanvragen per jaar" helper="Gemiddeld aantal aanvragen per jaar.">
+              <PrefixInput value={aanvragen} placeholder="60" min={1} max={999} onChange={setAanvragen} />
             </Field>
 
             <Field label="Hoeveel haalt u gemiddeld binnen?">
@@ -230,29 +231,27 @@ export default function CalculatorPreview() {
           <div className="mx-5" style={{ height: '1px', background: 'rgba(255,255,255,0.045)' }} />
 
           {/* Resultaten */}
-          <div className="px-5 pt-4 pb-5 space-y-2.5">
+          <div className="px-5 pt-4 pb-5">
             {results.hasData ? (
               <>
-                {/* ── Kaart 1: Jaarlijkse kost (hoofdresultaat) ── */}
+                {/* Oranje kaart — bedrag prominent */}
                 <div
-                  className="rounded-xl px-4 py-3.5"
+                  className="rounded-xl px-4 py-4 text-center"
                   style={{
                     background: 'rgba(255,71,0,0.07)',
                     border:     '1px solid rgba(255,71,0,0.16)',
                   }}
                 >
-                  {/* Klein label */}
                   <p
-                    className="text-[9.5px] font-semibold uppercase tracking-[0.1em] mb-1.5"
+                    className="text-[9.5px] font-semibold uppercase tracking-[0.1em] mb-2"
                     style={{ color: 'rgba(255,120,60,0.65)' }}
                   >
                     Geschat jaarlijks tijdverlies
                   </p>
-                  {/* Groot getal */}
                   <p
                     className="font-bold leading-none tabular-nums"
                     style={{
-                      fontSize:             'clamp(1.75rem, 3vw, 2rem)',
+                      fontSize:             'clamp(2.2rem, 3.8vw, 2.7rem)',
                       background:           'linear-gradient(135deg, #FF4700 0%, #FF7A45 100%)',
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor:  'transparent',
@@ -261,44 +260,37 @@ export default function CalculatorPreview() {
                   >
                     {fmtEuro(results.kostJaar)}
                   </p>
-                  {/* Subtekst */}
                   <p
-                    className="text-[10.5px] mt-1.5 leading-snug"
-                    style={{ color: 'rgba(255,255,255,0.35)' }}
+                    className="text-[10px] mt-1.5 leading-snug"
+                    style={{ color: 'rgba(255,255,255,0.80)' }}
                   >
-                    aan offertewerk voor klanten die nooit kochten.
+                    aan offertewerk voor aanvragen die nooit klant werden
                   </p>
                 </div>
 
-                {/* ── Kaart 2: Werkdagen ── */}
-                <div
-                  className="rounded-xl px-4 py-3.5"
-                  style={{
-                    background: 'rgba(255,255,255,0.03)',
-                    border:     '1px solid rgba(255,255,255,0.07)',
-                  }}
-                >
-                  <p
-                    className="font-bold leading-none tabular-nums"
-                    style={{ fontSize: 'clamp(1.5rem, 2.5vw, 1.75rem)', color: 'rgba(255,255,255,0.85)' }}
-                  >
-                    {results.werkdagenJaar} werkdagen
-                  </p>
-                  <p
-                    className="text-[10.5px] mt-1.5 leading-snug"
-                    style={{ color: 'rgba(255,255,255,0.3)' }}
-                  >
-                    verloren aan nutteloze offertes per jaar.
-                  </p>
+                {/* Tijdsdetail — twee vakjes naast elkaar */}
+                <div className="mt-2.5 flex gap-2">
+                  {[
+                    { value: `${results.urenJaar} uur`, label: 'verspild per jaar' },
+                    { value: `${results.werkdagenJaar} werkdagen`, label: 'verloren per jaar' },
+                  ].map(({ value, label }) => (
+                    <div
+                      key={label}
+                      className="flex-1 rounded-xl px-3 py-3 text-center"
+                      style={{
+                        background: 'rgba(255,255,255,0.04)',
+                        border:     '1px solid rgba(255,255,255,0.08)',
+                      }}
+                    >
+                      <p className="font-semibold tabular-nums text-[13px]" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                        {value}
+                      </p>
+                      <p className="text-[9.5px] mt-0.5 leading-snug" style={{ color: 'rgba(255,255,255,0.72)' }}>
+                        {label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-
-                {/* ── Ondersteunende tekst ── */}
-                <p
-                  className="text-center text-[11px] tabular-nums"
-                  style={{ color: 'rgba(255,255,255,0.25)' }}
-                >
-                  ≈ {fmtEuro(results.kostMaand)} per maand
-                </p>
               </>
             ) : (
               <div
@@ -306,34 +298,10 @@ export default function CalculatorPreview() {
                 style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}
               >
                 <p className="text-[11px]" style={{ color: 'rgba(255,255,255,0.22)' }}>
-                  Vul de velden in om uw tijdverlies te berekenen.
+                  Vul de velden in om je tijdverlies te berekenen.
                 </p>
               </div>
             )}
-
-            {/* CTA */}
-            <a
-              href="#contact"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-[12px] text-[13px] font-bold text-white"
-              style={{
-                background: 'linear-gradient(135deg, #FF4700 0%, #e03e00 100%)',
-                boxShadow:  '0 4px 18px rgba(255,71,0,0.32)',
-                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(-2px)'
-                el.style.boxShadow = '0 8px 28px rgba(255,71,0,0.52)'
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(0)'
-                el.style.boxShadow = '0 4px 18px rgba(255,71,0,0.32)'
-              }}
-            >
-              Zo stoppen we dit tijdverlies
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 

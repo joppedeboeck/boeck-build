@@ -12,8 +12,8 @@ export default function Footer() {
                 style={{ width: '180px', height: 'auto' }}
               />
             </div>
-            <p className="text-[12px] text-text-muted max-w-xs leading-relaxed">
-              Kwalificatiesystemen voor bouwbedrijven. Professioneel geïnstalleerd, volledig op maat.
+            <p className="text-[12px] text-text-muted leading-relaxed" style={{ whiteSpace: 'nowrap' }}>
+              Stop met tijd verliezen aan offertes die nergens naartoe gaan.
             </p>
           </div>
 
@@ -23,7 +23,8 @@ export default function Footer() {
               { label: 'Hoe het werkt', href: '#hoe-het-werkt' },
               { label: 'Pakketten', href: '#pakketten' },
               { label: 'FAQ', href: '#faq' },
-              { label: 'Contact', href: '#contact' },
+              { label: 'Over ons', href: '/about' },
+              { label: 'Contact', href: '/contact' },
             ].map((link) => (
               <a
                 key={link.href}

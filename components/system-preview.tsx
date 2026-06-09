@@ -1,8 +1,10 @@
+'use client'
+
 /* ─── Systeem preview sectie ─────────────────────── */
 
 export default function SystemPreview() {
   return (
-    <section className="py-32 lg:py-44 relative overflow-hidden">
+    <section className="py-14 lg:py-20 relative overflow-hidden">
 
       {/* Toprand */}
       <div
@@ -14,10 +16,10 @@ export default function SystemPreview() {
       />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-14 xl:gap-20 items-center">
+        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-14 xl:gap-20 items-start">
 
           {/* ── LINKS — iframe + disclaimer ────────── */}
-          <div className="w-full">
+          <div className="w-full order-2 lg:order-1">
             <div
               className="w-full rounded-2xl overflow-hidden"
               style={{
@@ -43,64 +45,78 @@ export default function SystemPreview() {
 
             {/* Disclaimer — begrensd tot breedte iframe-kolom */}
             <p className="text-[12px] leading-relaxed mt-4 text-center" style={{ color: 'rgba(255,255,255,0.28)' }}>
-              Dit is een voorbeeld voor een dakwerker. De calculator wordt volledig op maat gebouwd voor jouw vakgebied.
+              Dit is een voorbeeld voor een dakwerker. De calculator wordt volledig op maat gebouwd voor jouw vakgebied en werkproces.
             </p>
           </div>
 
           {/* ── RECHTS — tekst ─────────────────────── */}
-          <div className="lg:pl-4">
+          <div className="lg:pl-4 order-1 lg:order-2">
 
             {/* Label */}
             <p
               className="text-[10px] font-bold tracking-[0.22em] uppercase mb-5"
               style={{ color: 'rgba(255,71,0,0.55)' }}
             >
-              Het systeem
+              De oplossing
             </p>
 
             {/* Kop */}
             <h2
-              className="font-bold text-white tracking-tight mb-8 whitespace-nowrap"
-              style={{ fontSize: 'clamp(1.4rem, 2vw, 2rem)', lineHeight: '1.3' }}
+              className="font-bold text-white tracking-tight mb-8 text-left"
+              style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.25rem)', lineHeight: '1.15' }}
             >
-              Een richtprijscalculator die voor jou filtert.<br />
-              Nog voor je tijd verliest.
+              <span className="block">Jij kiest wie je tijd waard is.</span>
+              <span className="block">Voor je een offerte maakt.</span>
             </h2>
 
             {/* Alinea's */}
-            <div className="space-y-5">
-
-              {/* Blok 1 */}
-              <div style={{ lineHeight: '1.7' }}>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>De bouwheer vult zelf zijn project in op jouw website.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Hij krijgt meteen een richtprijs te zien.</p>
-              </div>
-
-              {/* Blok 2 */}
-              <div style={{ lineHeight: '1.7' }}>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Jij ontvangt zijn gegevens, projectinfo en budget.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Eén belletje van twee minuten.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Wie niet serieus is, haakt zelf af.</p>
-              </div>
-
-              {/* Blok 3 */}
-              <div style={{ lineHeight: '1.7' }}>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Geen plaatsbezoek. Geen offerte.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Tenzij jij beslist dat het de moeite waard is.</p>
-              </div>
-
-              {/* Blok 4 */}
-              <div style={{ lineHeight: '1.7' }}>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>En het werkt ook de andere kant op.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Mensen die anders nooit belden, vragen nu toch een richtprijs.</p>
-                <p className="text-[14.5px]" style={{ color: 'rgba(255,255,255,0.52)' }}>Jij volgt op. Zij worden koper.</p>
-              </div>
-
-              {/* Accent — wit, bold */}
-              <p className="text-[15px] font-bold" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                Minder tijdverlies. Meer omzet.
+            <div>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.68)', marginBottom: '1rem' }}>
+                De bouwheer komt op je website, vult zijn project in en krijgt meteen een richtprijs.
+              </p>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.68)', marginBottom: '1rem' }}>
+                Jij krijgt een melding met zijn gegevens, zijn budget en zijn timing.
+              </p>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.78)', marginBottom: '1rem' }}>
+                Voor je belt weet je al wie het is en wat hij wil.
+              </p>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.68)', marginBottom: '1rem' }}>
+                Twee minuten bellen.<br />
+                Is het niks? Dan stopt het hier.<br />
+                Geen rit. Geen uren offertewerk. Geen opvolging die nergens toe leidt.
+              </p>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.78)', marginBottom: '1rem' }}>
+                Is het serieus?<br />
+                Dan ga jij je tijd investeren, met alle info al in handen.
+              </p>
+              <p className="text-[15px] font-bold" style={{ color: 'rgba(255,255,255,0.9)', marginTop: '1.5rem' }}>
+                Jij beslist wie je tijd waard is.
               </p>
 
+              <a
+                href="#hoe-het-werkt-detail"
+                className="inline-flex items-center justify-center px-7 py-[14px] rounded-[14px] text-[14px] font-semibold"
+                style={{
+                  marginTop:  '2rem',
+                  color:      '#fff',
+                  background: 'linear-gradient(135deg, #FF4700 0%, #d93e00 100%)',
+                  border:     'none',
+                  boxShadow:  '0 4px 22px rgba(255,71,0,0.35)',
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                }}
+                onMouseEnter={(e) => {
+                  const el = e.currentTarget as HTMLElement
+                  el.style.transform = 'translateY(-2px)'
+                  el.style.boxShadow = '0 8px 28px rgba(255,71,0,0.45)'
+                }}
+                onMouseLeave={(e) => {
+                  const el = e.currentTarget as HTMLElement
+                  el.style.transform = 'translateY(0)'
+                  el.style.boxShadow = '0 4px 22px rgba(255,71,0,0.35)'
+                }}
+              >
+                Bekijk hoe we starten
+              </a>
             </div>
           </div>
         </div>

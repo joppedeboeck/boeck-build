@@ -2,6 +2,7 @@ import Nav from '@/components/nav'
 import Hero from '@/components/hero'
 import Comparison from '@/components/comparison'
 import Stats from '@/components/stats'
+import JoppeIntro from '@/components/joppe-intro'
 import SystemPreview from '@/components/system-preview'
 import HowItWorks from '@/components/how-it-works'
 import Pricing from '@/components/pricing'
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <Comparison />
       <Stats />
+      <JoppeIntro />
       <SystemPreview />
       <HowItWorks />
       <Pricing />

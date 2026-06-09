@@ -34,43 +34,35 @@ function Step({
       }
 
   return (
-    <div className="relative flex gap-[14px]">
+    <div className="flex gap-[14px] items-stretch">
 
-      {/* Connector — absoluut, van cirkel-onderkant tot volgende cirkel-bovenkant */}
-      {!isLast && (
+      {/* ── Cirkel + verticale lijn ──────── */}
+      <div className="flex flex-col items-center flex-shrink-0" style={{ width: '24px' }}>
         <div
-          className="absolute pointer-events-none"
-          style={{
-            left:   '17px',   // horizontaal midden van 35px cirkel
-            top:    '43px',   // mt-1(4) + cirkel(35) + gap(4)
-            bottom: '-4px',   // 4px voorbij container, zodat lijn aansluit op mt-1 van volgende cirkel
-            width:  '1px',
-            ...connectorStyle,
-          }}
-        />
-      )}
-
-      {/* ── Cirkel ───────────────────────── */}
-      <div className="flex-shrink-0" style={{ width: '35px' }}>
-        <div
-          className="mt-1 w-[35px] h-[35px] rounded-full flex items-center justify-center text-[11px] font-bold"
+          className="w-[24px] h-[24px] rounded-full flex items-center justify-center text-[9px] font-semibold flex-shrink-0"
           style={circleStyle}
         >
           {step}
         </div>
+        {!isLast && (
+          <div
+            className="flex-1 mt-1"
+            style={{ width: '1px', ...connectorStyle }}
+          />
+        )}
       </div>
 
       {/* ── Inhoud ───────────────────────── */}
       <div className="pb-9 min-w-0 flex-1">
         <p
           className="text-[13.5px] font-semibold leading-snug"
-          style={{ color: isOld ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.92)' }}
+          style={{ color: isOld ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.92)', marginTop: '3px' }}
         >
           {label}
         </p>
         <p
           className="text-[12px] mt-1 leading-relaxed"
-          style={{ color: isOld ? 'rgba(255,255,255,0.52)' : 'rgba(255,255,255,0.58)' }}
+          style={{ color: isOld ? 'rgba(255,255,255,0.68)' : 'rgba(255,255,255,0.72)' }}
         >
           {sub}
         </p>
@@ -79,10 +71,29 @@ function Step({
   )
 }
 
+/* ── Step data ───────────────────────────────────── */
+const OLD_STEPS = [
+  { step: 1, label: 'Bouwheer vraagt een offerte aan.',     sub: 'Je weet niet of dit een serieuze koper is of iemand die gewoon even een prijs wil.' },
+  { step: 2, label: 'Jij investeert tijd in de offerte.',   sub: 'Plaatsbezoek, opmeten, offertewerk. Zonder te weten of het iets oplevert.' },
+  { step: 3, label: 'Jij maakt de offerte op.',             sub: 'Uren werk naast je eigenlijke job.' },
+  { step: 4, label: 'Jij verstuurt de offerte.',            sub: 'En dan wachten. Vaak hoor je niks meer.' },
+  { step: 5, label: 'De bouwheer vergelijkt op prijs.',     sub: "Als je al iets hoort, is het: 'ik heb het goedkoper gevonden.'" },
+  { step: 6, label: 'De volgende aanvraag komt binnen.',    sub: 'Zelfde tijd. Zelfde frustratie. Zelfde resultaat.' },
+]
+
+const NEW_STEPS = [
+  { step: 1, label: 'Bouwheer vraagt een richtprijs aan.',              sub: 'Hij vult zelf zijn project in en krijgt meteen een richtprijs te zien.' },
+  { step: 2, label: 'Hij vult zelf zijn project in en krijgt meteen een richtprijs.', sub: 'Jij hoeft niks te doen.' },
+  { step: 3, label: 'Jij krijgt een melding op je gsm.',               sub: 'Alle info al zichtbaar voor je belt.' },
+  { step: 4, label: 'Jij belt met alle info in handen.',               sub: 'Budget, timing en intentie al zichtbaar voor het gesprek.' },
+  { step: 5, label: 'Niet serieus? Stopt hier.',                       sub: 'Geen plaatsbezoek. Geen offerte. Geen tijdverlies.' },
+  { step: 6, label: 'Serieus? Dan pas ga jij je tijd investeren.',     sub: 'Alleen in aanvragen die de moeite waard zijn.' },
+]
+
 /* ─── Hoofdcomponent ─────────────────────────────── */
 export default function Comparison() {
   return (
-    <section id="hoe-het-werkt" className="py-32 lg:py-44 relative overflow-hidden">
+    <section id="hoe-het-werkt" className="py-16 lg:py-24 relative overflow-hidden">
 
       <div
         className="absolute inset-x-0 top-0 h-px"
@@ -94,8 +105,8 @@ export default function Comparison() {
 
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
 
-        {/* ── Header ────────────────────────────────── */}
-        <div className="text-center mb-20 lg:mb-28">
+        {/* ── Header — zichtbaar op beide breakpoints ── */}
+        <div className="text-center mb-12 lg:mb-16">
           <p
             className="text-[10px] font-bold tracking-[0.22em] uppercase mb-6"
             style={{ color: 'rgba(255,71,0,0.55)' }}
@@ -105,115 +116,98 @@ export default function Comparison() {
 
           <h2
             className="font-bold tracking-tight"
-            style={{ fontSize: 'clamp(2rem, 3.4vw, 3.1rem)', lineHeight: '1.1' }}
+            style={{ fontSize: 'clamp(1.7rem, 2.8vw, 2.25rem)', lineHeight: '1.1' }}
           >
-            <span className="block text-white">Meer leads is niet de oplossing.</span>
+            <span className="block text-white">Je hebt geen leadprobleem.</span>
             <span className="block mt-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-              Een beter systeem wel.
+              Je hebt een filterprobleem.
             </span>
           </h2>
 
-          <div className="mt-6 mx-auto" style={{ maxWidth: '460px' }}>
-            <p className="whitespace-nowrap" style={{ fontSize: 'clamp(0.88rem, 1.1vw, 0.98rem)', color: 'rgba(255,255,255,0.42)', lineHeight: '1.7' }}>
-              De meeste bouwbedrijven hebben geen leadprobleem.
+          <div className="mt-6 mx-auto text-center" style={{ maxWidth: '700px' }}>
+            <p style={{ fontSize: 'clamp(0.93rem, 1.1vw, 0.98rem)', color: 'rgba(255,255,255,0.65)', lineHeight: '1.8', marginBottom: '0.75rem' }}>
+              Elke week komen aanvragen binnen van mensen die gewoon even een prijs willen weten.
             </p>
-            <p className="whitespace-nowrap" style={{ fontSize: 'clamp(0.88rem, 1.1vw, 0.98rem)', color: 'rgba(255,255,255,0.42)', lineHeight: '1.7' }}>
-              Ze hebben een kwalificatieprobleem.
-            </p>
-          </div>
-        </div>
-
-        {/* ── Kolomlabels ───────────────────────────── */}
-        <div className="grid lg:grid-cols-2 mb-10 lg:mb-12 gap-12 lg:gap-16 xl:gap-24">
-          <div>
-            <p className="text-[18px] font-bold" style={{ color: 'rgba(230,80,80,0.82)' }}>
-              Zo werkt het nu
-            </p>
-          </div>
-          <div className="hidden lg:block">
-            <p className="text-[18px] font-bold" style={{ color: 'rgba(52,195,90,0.82)' }}>
-              Met het Boeck &amp; Build systeem
+            <p style={{ fontSize: 'clamp(0.93rem, 1.1vw, 0.98rem)', color: 'rgba(255,255,255,0.62)', lineHeight: '1.8' }}>
+              Jij rijdt erheen, meet op en steekt uren in een offerte, zonder de koopintentie te weten.
             </p>
           </div>
         </div>
 
-        {/* ── Twee kolommen ──────────────────────────── */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-24 items-start">
+        {/* ══════════════════════════════════════════════
+            MOBILE layout — groepen per kant
+            Verborgen op lg en groter
+        ══════════════════════════════════════════════ */}
+        <div className="lg:hidden space-y-2">
 
-          {/* ── LINKS ─────────────────────────────── */}
-          <div>
-            <Step side="old" step={1}
-              label="Offerteaanvraag klant"
-              sub="Via website, telefoon, mail,..."
+          {/* Rode groep */}
+          <p className="text-[18px] font-bold mb-5" style={{ color: 'rgba(230,80,80,0.82)' }}>
+            Zo gaat het nu
+          </p>
+          {OLD_STEPS.map((s, i) => (
+            <Step
+              key={s.step}
+              side="old"
+              step={s.step}
+              label={s.label}
+              sub={s.sub}
+              isLast={i === OLD_STEPS.length - 1}
             />
-            <Step side="old" step={2}
-              label="Plaatsbezoek of offertevoorbereiding"
-              sub="Je investeert tijd zonder te weten hoe serieus de aanvraag is."
-            />
-            <Step side="old" step={3}
-              label="Offerte opmaken"
-              sub="Uren werk zonder zekerheid over budget of intentie."
-            />
-            <Step side="old" step={4}
-              label="Offerte versturen"
-              sub="Pas na verzending wordt duidelijk of de klant echt geïnteresseerd is."
-            />
-            <Step side="old" step={5}
-              label="Prijsvergelijking door de klant"
-              sub="Veel klanten reageren niet meer of vergelijken enkel op prijs."
-            />
-            <Step side="old" step={6}
-              label="Hetzelfde proces herhaalt zich"
-              sub="Je ontdekt pas achteraf of het de moeite waard was."
-              isLast
-            />
+          ))}
 
+          {/* Visuele scheiding */}
+          <div className="py-4">
+            <div className="h-px" style={{ background: 'rgba(255,255,255,0.08)' }} />
           </div>
 
-          {/* ── RECHTS ────────────────────────────── */}
-          <div>
+          {/* Groene groep */}
+          <p className="text-[18px] font-bold mb-5" style={{ color: 'rgba(52,195,90,0.82)' }}>
+            Zo kan het zijn
+          </p>
+          {NEW_STEPS.map((s, i) => (
+            <Step
+              key={s.step}
+              side="new"
+              step={s.step}
+              label={s.label}
+              sub={s.sub}
+              isLast={i === NEW_STEPS.length - 1}
+            />
+          ))}
+        </div>
 
-            <div className="lg:hidden mb-8">
-              <p className="text-[18px] font-bold" style={{ color: 'rgba(52,195,90,0.82)' }}>
-                Met het Boeck &amp; Build systeem
+        {/* ══════════════════════════════════════════════
+            DESKTOP layout — twee kolommen naast elkaar
+            Verborgen op mobile
+        ══════════════════════════════════════════════ */}
+        <div className="hidden lg:block">
+
+          {/* Kolomlabels */}
+          <div className="grid lg:grid-cols-2 gap-x-12 lg:gap-x-16 xl:gap-x-24 mb-10 lg:mb-12">
+            <div>
+              <p className="text-[18px] font-bold" style={{ color: 'rgba(230,80,80,0.82)' }}>
+                Zo gaat het nu
               </p>
             </div>
-
-            <Step side="new" step={1}
-              label="Bouwheer komt op website"
-              sub="Wil offerte aanvragen en ziet de calculator."
-            />
-            <Step side="new" step={2}
-              label="Bouwheer vult calculator in"
-              sub="Richtprijs en gegevens opgeslagen."
-            />
-            <Step side="new" step={3}
-              label="Kwalificatie & filtering"
-              sub="Budget en interesse worden sneller zichtbaar."
-            />
-            <Step side="new" step={4}
-              label="Gerichte offerte opmaken"
-              sub="Enkel bij duidelijkheid: plaatsbezoek of offertevoorbereiding."
-            />
-            <Step side="new" step={5}
-              label="Gerichte opvolging"
-              sub="Opvolging van de verstuurde offertes."
-            />
-            <Step side="new" step={6}
-              label="Meer winstgevende projecten"
-              sub="Meer kwalitatieve aanvragen, minder nutteloze uren."
-              isLast
-            />
-
+            <div>
+              <p className="text-[18px] font-bold" style={{ color: 'rgba(52,195,90,0.82)' }}>
+                Zo kan het zijn
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* ── Onderste noot ─────────────────────────── */}
-        <div className="mt-20 lg:mt-24 text-center">
-          <p className="text-[11.5px]" style={{ color: 'rgba(255,255,255,0.2)' }}>
-            Het systeem werkt onafhankelijk van je aanwezigheid —{' '}
-            <span style={{ color: 'rgba(255,255,255,0.38)' }}>24/7, ingebouwd in je website.</span>
-          </p>
+          {/* Interleaved grid */}
+          <div className="grid lg:grid-cols-2 gap-x-12 lg:gap-x-16 xl:gap-x-24">
+            {OLD_STEPS.map((o, i) => {
+              const n = NEW_STEPS[i]
+              return (
+                <>
+                  <Step key={`old-${o.step}`} side="old" step={o.step} label={o.label} sub={o.sub} isLast={i === OLD_STEPS.length - 1} />
+                  <Step key={`new-${n.step}`} side="new" step={n.step} label={n.label} sub={n.sub} isLast={i === NEW_STEPS.length - 1} />
+                </>
+              )
+            })}
+          </div>
         </div>
 
       </div>

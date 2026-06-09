@@ -18,38 +18,34 @@ export default function FinalCTA() {
           {/* Top accent line */}
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
-          <div className="relative px-10 py-16 lg:px-16 lg:py-20">
+          <div className="relative px-5 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-20">
             <div className="grid lg:grid-cols-[1fr,auto] gap-12 items-center">
 
               {/* Links — tekst */}
               <div className="max-w-2xl">
                 <div className="space-y-5">
                   <h2
-                    className="font-bold tracking-tight leading-tight whitespace-nowrap"
-                    style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2.2rem)' }}
+                    className="font-bold tracking-tight leading-tight"
+                    style={{ fontSize: 'clamp(1.15rem, 2.2vw, 2.2rem)' }}
                   >
                     <span style={{ color: 'rgba(255,255,255,0.95)' }}>Eerst het lek dichten. </span>
                     <span style={{ color: 'rgba(255,255,255,0.28)' }}>Dan pas water bijpompen.</span>
                   </h2>
 
-                  <div className="pt-2 space-y-4">
+                  <div className="pt-2 space-y-5" style={{ maxWidth: '650px' }}>
                     <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.58)' }}>
-                      Je hebt geen extra leads nodig.
+                      Elke week dat het systeem er niet staat, verlies je uren aan offertes die nergens toe leiden.<br />
+                      Uren die je niet terugkrijgt.
                     </p>
-                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                      Je hebt een systeem nodig dat de koopintentie van klanten duidelijk maakt voor je een offerte maakt.
+                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                      Je hebt de cijfers gezien. Je weet wat het kost.
                     </p>
-                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                      Zo verspil je geen uren meer aan plaatsbezoeken, opvolging en offertes voor mensen die toch nooit gaan kopen.
+                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                      Zolang het lek blijft lopen heeft meer verkeer naar je website geen zin.<br />
+                      Je gooit water in een emmer zonder bodem.
                     </p>
-                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                      Zolang dat probleem niet opgelost is, wordt het tijdverlies alleen maar groter.
-                    </p>
-                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.46)' }}>
-                      Stuur je extra verkeer naar je website? Dan maak je het voor jezelf alleen maar lastiger.
-                    </p>
-                    <p className="text-[15px] font-semibold leading-relaxed" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                      Los het eerst op. Dan pas groeien.
+                    <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                      Één gesprek is genoeg om te weten of dit past bij jouw bedrijf.
                     </p>
                   </div>
                 </div>
@@ -58,7 +54,7 @@ export default function FinalCTA() {
               {/* Rechts — knop */}
               <div className="flex items-center justify-center">
                 <a
-                  href="mailto:hallo@boeck-build.be"
+                  href="/contact"
                   className="inline-flex items-center justify-center px-8 py-5 text-white font-bold text-[16px] rounded-2xl whitespace-nowrap"
                   style={{
                     background: 'linear-gradient(135deg, #FF4700 0%, #e03e00 100%)',

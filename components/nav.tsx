@@ -5,11 +5,11 @@ import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 
 const links = [
-  { label: 'Hoe het werkt', href: '#hoe-het-werkt' },
-  { label: 'Pakketten',     href: '#pakketten' },
-  { label: 'Resultaten',   href: '#resultaten' },
-  { label: 'Over ons',     href: '#over-ons' },
-  { label: 'FAQ',          href: '#faq' },
+  { label: 'Hoe het werkt', href: '/#hoe-het-werkt' },
+  { label: 'Pakketten',     href: '/#pakketten' },
+  { label: 'FAQ',           href: '/#faq' },
+  { label: 'Over ons',      href: '/about' },
+  { label: 'Contact',       href: '/contact' },
 ]
 
 export default function Nav() {
@@ -33,7 +33,7 @@ export default function Nav() {
       >
 
         {/* Logo — full white version (orange mark + white wordmark) */}
-        <a href="#" className="flex items-center flex-shrink-0 py-0.5" aria-label="Boeck & Build — home">
+        <a href="/" className="flex items-center flex-shrink-0 py-0.5" aria-label="Boeck & Build — home">
           <Image
             src="/logo.svg"
             alt="Boeck & Build"
@@ -59,7 +59,7 @@ export default function Nav() {
 
         {/* Desktop CTA */}
         <a
-          href="#contact"
+          href="/contact"
           className="hidden lg:inline-flex items-center flex-shrink-0 px-4 py-2 text-[13px] font-semibold text-white rounded-[12px] transition-all duration-150 hover:-translate-y-px active:translate-y-0"
           style={{
             background: '#FF4700',
@@ -74,7 +74,7 @@ export default function Nav() {
               '0 2px 12px rgba(255,71,0,0.38)'
           }}
         >
-          Plan een demo
+          Plan een gesprek
         </a>
 
         {/* Mobile hamburger */}
@@ -113,11 +113,11 @@ export default function Nav() {
             ))}
             <div className="pt-2 pb-1">
               <a
-                href="#contact"
+                href="/contact"
                 className="block text-center px-4 py-3 text-[14px] font-semibold text-white rounded-[12px]"
                 style={{ background: '#FF4700' }}
               >
-                Plan een demo
+                Plan een gesprek
               </a>
             </div>
           </div>

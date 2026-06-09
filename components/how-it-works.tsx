@@ -5,37 +5,37 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 const steps = [
   {
     number: '01',
-    title: 'Demo & kennismaking',
+    title: 'Zie het systeem live in actie.',
     description:
-      'We tonen je live hoe het systeem werkt en wat je kan verwachten. Geen verplichtingen, geen verrassingen.',
+      'We komen langs of plannen een videogesprek en tonen je live hoe het werkt voor een bedrijf zoals het jouwe. Geen verplichtingen. Als het niks voor jou is, zeg je dat gewoon.',
     tags: ['Gratis demo', 'Kennismakingsgesprek'],
   },
   {
     number: '02',
-    title: 'Jouw offerteproces in kaart',
+    title: 'We leren jouw bedrijf kennen.',
     description:
-      'Bij akkoord overlopen we samen hoe jij offertes maakt en welke prijzen je hanteert. Zo bouwen we iets dat écht past bij jouw manier van werken.',
+      'We overlopen samen hoe jij offertes maakt, welke prijzen je hanteert en hoe je klanten binnenkomen. Zonder die info bouwen we niks.',
     tags: ['Intakegesprek', 'Procesanalyse'],
   },
   {
     number: '03',
-    title: 'Calculator op maat',
+    title: 'Jouw calculator wordt gebouwd.',
     description:
-      'Op basis van jouw proces bouwen we de calculator. Volledig op maat, met persoonlijke touches waar nodig.',
+      'Elke vraag, elke prijs, elke stap afgestemd op jouw vakgebied en jouw manier van werken.',
     tags: ['Maatwerk', 'Op maat gebouwd'],
   },
   {
     number: '04',
-    title: 'Installatie op jouw website',
+    title: 'Het systeem staat live. Aanvragen komen binnen.',
     description:
-      'We integreren de calculator in je bestaande website en koppelen alles aan je e-mail of CRM. Jij hoeft niets te doen.',
+      'We zetten alles live op je bestaande website. Nieuwe aanvragen komen rechtstreeks in jouw mailbox. Jij hoeft niks te doen.',
     tags: ['Website-integratie', 'E-mailnotificaties'],
   },
   {
     number: '05',
-    title: 'Na livegang',
+    title: 'Na livegang blijven we bijsturen.',
     description:
-      'We laten je niet vallen. Moet er iets aangepast of geoptimaliseerd worden? Support en verdere optimalisatie zijn beschikbaar wanneer je dat nodig hebt.',
+      'Moet er iets aangepast worden? Dan doen we dat. Het systeem wordt beter naarmate het meer aanvragen verwerkt.',
     tags: ['Support', 'Optimalisatie'],
   },
 ]
@@ -50,8 +50,7 @@ export default function HowItWorks() {
   const onScroll = useCallback(() => {
     if (!stepsRef.current) return
 
-    const containerRect   = stepsRef.current.getBoundingClientRect()
-    const containerTop    = containerRect.top + window.scrollY
+    const containerTop    = stepsRef.current.getBoundingClientRect().top + window.scrollY
     const containerHeight = stepsRef.current.offsetHeight
     const viewportCenter  = window.scrollY + window.innerHeight / 2
 
@@ -65,23 +64,30 @@ export default function HowItWorks() {
     setLineProgress(progress)
 
     /* ── Stap zichtbaarheid ─────────────────────────
-       Een stap wordt zichtbaar zodra het midden van
-       zijn cijfer-node het midden van het scherm
-       bereikt (window.innerHeight / 2).              */
+       Een kaart verschijnt zodra de lijn het
+       bolletje van die stap bereikt.
+       lineProgress × containerHeight = lijnpositie
+       in pixels vanaf de bovenkant van de container.
+       Vergelijk dit met de absolute positie van het
+       midden van elk bolletje.                       */
     setVisible((prev) => {
       const next = new Set(prev)
-      const mid  = window.innerHeight / 2
 
       nodeRefs.current.forEach((node, i) => {
         if (!node) return
-        const rect   = node.getBoundingClientRect()
-        const center = rect.top + rect.height / 2
-        if (center <= mid) next.add(steps[i].number)
+        const nodeRect   = node.getBoundingClientRect()
+        const nodeCenter = nodeRect.top + window.scrollY + nodeRect.height / 2
+        // Relatieve positie van het bolletje (0 = top container, 1 = bottom)
+        const nodeRelPos = (nodeCenter - containerTop) / containerHeight
+        if (progress >= nodeRelPos) next.add(steps[i].number)
       })
 
       if (bottomRef.current) {
-        const rect = bottomRef.current.getBoundingClientRect()
-        if (rect.top + rect.height / 2 <= mid) next.add('bottom')
+        const rect       = bottomRef.current.getBoundingClientRect()
+        const cardTop    = rect.top + window.scrollY
+        // Trigger zodra de lijn de bovenrand van het vakje bereikt
+        const cardRelPos = (cardTop - containerTop) / containerHeight
+        if (progress >= cardRelPos) next.add('bottom')
       }
 
       return next
@@ -95,21 +101,22 @@ export default function HowItWorks() {
   }, [onScroll])
 
   return (
-    <section id="hoe-het-werkt-detail" className="py-32 lg:py-40 relative">
+    <section id="hoe-het-werkt-detail" className="py-16 lg:py-24 relative">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border-default to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-12">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-accent uppercase mb-4">
             Het proces
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight max-w-xl mx-auto text-balance">
-            Zo verloopt het proces
+          <h2 className="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
+            <span className="block">In 2 tot 3 weken staat de calculator</span>
+            <span className="block">live op jouw website.</span>
           </h2>
           <p className="mt-5 text-[16px] text-text-muted max-w-lg mx-auto leading-relaxed">
-            Volledig ontzorgd. Jij focust op je werk, wij regelen de rest.
+            Jij levert de info, wij bouwen de rest.
           </p>
         </div>
 
@@ -134,6 +141,15 @@ export default function HowItWorks() {
               translate:       '-0.5px',
             }}
           />
+
+          {/* Pulse keyframes */}
+          <style>{`
+            @keyframes cardGlowPulse {
+              0%   { box-shadow: 0 0 0 0 rgba(255,71,0,0.45), 0 0 32px rgba(255,71,0,0.07); border-color: rgba(255,71,0,0.25); }
+              45%  { box-shadow: 0 0 0 12px rgba(255,71,0,0), 0 0 56px rgba(255,71,0,0.32); border-color: rgba(255,71,0,0.75); }
+              100% { box-shadow: 0 0 36px rgba(255,71,0,0.13); border-color: rgba(255,71,0,0.35); }
+            }
+          `}</style>
 
           <div className="space-y-6 lg:space-y-0">
             {steps.map((step, i) => {
@@ -172,7 +188,7 @@ export default function HowItWorks() {
                         </h3>
                       </div>
 
-                      <p className="text-[14px] text-text-muted leading-relaxed mb-4">
+                      <p className="text-[14px] leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.65)' }}>
                         {step.description}
                       </p>
 
@@ -221,24 +237,33 @@ export default function HowItWorks() {
               )
             })}
           </div>
-        </div>
 
-        {/* Bottom note */}
-        <div
-          ref={bottomRef}
-          className="mt-20 max-w-xl mx-auto rounded-2xl bg-surface-1 border border-border-default p-6 text-center"
-          style={{
-            opacity:    visible.has('bottom') ? 1 : 0,
-            transform:  visible.has('bottom') ? 'translateY(0px)' : 'translateY(20px)',
-            transition: 'opacity 0.6s ease, transform 0.6s ease',
-          }}
-        >
-          <p className="text-[15px] font-semibold text-text-primary mb-1">
-            Gemiddelde doorlooptijd: 2 tot 3 weken.
-          </p>
-          <p className="text-[13px] text-text-muted">
-            Van eerste gesprek tot live systeem op je website.
-          </p>
+          {/* Bottom — emotionele afsluiter, binnen stepsRef zodat lijn erdoor loopt */}
+          <div
+            ref={bottomRef}
+            className="mt-20 max-w-xl mx-auto relative z-10"
+            style={{
+              opacity:    visible.has('bottom') ? 1 : 0,
+              transform:  visible.has('bottom') ? 'translateY(0px)' : 'translateY(20px)',
+              transition: 'opacity 0.6s ease, transform 0.6s ease',
+            }}
+          >
+            <div
+              className="rounded-2xl p-8 border text-center"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,71,0,0.06) 0%, transparent 60%), #111111',
+                borderColor: 'rgba(255,71,0,0.25)',
+                animation: visible.has('bottom') ? 'cardGlowPulse 1.4s ease-out forwards' : 'none',
+              }}
+            >
+              <h3 className="text-[20px] font-bold text-text-primary leading-tight mb-4">
+                Het systeem werkt. Jij wint je tijd terug.
+              </h3>
+              <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.68)' }}>
+                Geen nutteloze plaatsbezoeken meer. Geen offertes voor mensen die toch nooit kopen. Jij beslist welke aanvragen de moeite waard zijn. En de rest van je tijd? Die is van jou.
+              </p>
+            </div>
+          </div>
         </div>
 
       </div>

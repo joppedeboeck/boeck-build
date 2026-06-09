@@ -1,31 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import CalculatorPreview from '@/components/calculator-preview'
 
-/* ─── "nooit" accent ─────────────────────────────────── */
-function NooitAccent() {
-  return (
-    <span className="relative inline-block">
-      <span style={{ color: '#FF4700' }}>nooit</span>
-      <svg
-        aria-hidden
-        className="absolute left-0 pointer-events-none overflow-visible"
-        style={{ bottom: '-5px', width: '100%', height: '6px' }}
-        viewBox="0 0 100 6"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M1 4.5 C30 1.5, 70 1.5, 99 4.5"
-          stroke="#FF4700"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          fill="none"
-          opacity="0.4"
-        />
-      </svg>
-    </span>
-  )
-}
-
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -53,61 +28,73 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-28">
-        <div className="grid lg:grid-cols-[1fr_1.08fr] gap-14 xl:gap-20 items-center">
+      <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-16">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-14 xl:gap-20 items-center">
 
           {/* Links */}
           <div className="space-y-10">
             <div className="space-y-6">
 
-              {/*
-                ── Headline ────────────────────────────────────────
-                Elke regel is een display:block span — zo wordt de
-                regelbreuk op ALLE schermbreedtes gegarandeerd:
+              {/* Pre-headline */}
+              <p
+                className="text-[9px] lg:text-[11px] font-bold tracking-[0.13em] lg:tracking-[0.22em] uppercase mb-4 text-center lg:text-left"
+                style={{ color: 'rgba(255,71,0,0.55)' }}
+              >
+                Voor operationele bouwbedrijven met 3 tot 10 man
+              </p>
 
-                  Regel 1 → "Stop met offertes maken"
-                  Regel 2 → "voor mensen die nooit"
-                  Regel 3 → "gingen kopen."
-              */}
               <h1
                 className="font-bold text-white tracking-tight"
-                style={{ fontSize: 'clamp(2.1rem, 3.75vw, 3.3rem)', lineHeight: '1.09' }}
+                style={{ fontSize: 'clamp(1.9rem, 4.8vw, 2.9rem)', lineHeight: '1.12' }}
               >
-                <span className="block whitespace-nowrap">
-                  Stop met offertes maken
+                <span className="block sm:whitespace-nowrap">Stop met tijd verliezen</span>
+                <span className="block sm:whitespace-nowrap">aan offertes die{' '}
+                  <span className="relative inline-block">
+                    <span style={{ color: '#FF4700' }}>nergens</span>
+                    <svg
+                      aria-hidden
+                      className="absolute left-0 pointer-events-none overflow-visible"
+                      style={{ bottom: '-4px', width: '100%', height: '6px' }}
+                      viewBox="0 0 100 6"
+                      preserveAspectRatio="none"
+                    >
+                      <path
+                        d="M1 4.5 C30 1.5, 70 1.5, 99 4.5"
+                        stroke="#FF4700"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        fill="none"
+                        opacity="0.4"
+                      />
+                    </svg>
+                  </span>
                 </span>
-                <span className="block whitespace-nowrap">
-                  voor mensen die <NooitAccent />
-                </span>
-                <span className="block">
-                  gingen kopen.
-                </span>
+                <span className="block sm:whitespace-nowrap">naartoe gaan.</span>
               </h1>
 
               <p
                 className="leading-relaxed font-normal"
                 style={{
-                  fontSize: 'clamp(0.97rem, 1.3vw, 1.13rem)',
-                  color:    'rgba(255,255,255,0.42)',
-                  maxWidth: '390px',
+                  fontSize: 'clamp(1.05rem, 1.3vw, 1.13rem)',
+                  color:    'rgba(255,255,255,0.65)',
+                  maxWidth: '520px',
                 }}
               >
-                Kwalificeer aanvragen vóór je tijd verliest
-                aan offertes en plaatsbezoeken.
+                Jij weet pas of iemand écht wil bouwen nadat je een plaatsbezoek hebt gedaan, uren werk in een offerte stak en drie keer hebt opgevolgd. Dat kan anders.
               </p>
             </div>
 
             {/* Knoppen */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="#tijdverlies-calc"
+                href="#resultaten"
                 className="btn-primary inline-flex items-center justify-center gap-2 px-7 py-[15px] text-[14.5px] font-semibold text-white rounded-[14px]"
                 style={{
                   background: 'linear-gradient(135deg, #FF4700 0%, #d93e00 100%)',
                   boxShadow:  '0 4px 22px rgba(255,71,0,0.35)',
                 }}
               >
-                Bereken uw tijdverlies
+                Bereken je tijdverlies
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -120,7 +107,7 @@ export default function Hero() {
                   border:     '1px solid rgba(255,255,255,0.09)',
                 }}
               >
-                Bekijk demo
+                Bekijk hoe het werkt
               </a>
             </div>
           </div>
